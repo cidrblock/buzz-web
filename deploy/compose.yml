@@ -5,7 +5,7 @@ services:
     build:
       context: ../web
       args:
-        VITE_BASE_PATH: /app/
+        VITE_BASE_PATH: /
     image: buzz-web:0.1.0
     restart: unless-stopped
     ports:
@@ -21,7 +21,7 @@ services:
     cap_drop:
       - ALL
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/app/healthz"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
       interval: 30s
       timeout: 3s
       retries: 3
